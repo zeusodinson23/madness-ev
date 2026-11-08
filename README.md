@@ -6,6 +6,14 @@ MadnessEV pulls team efficiency ratings, builds win probability models, and comp
 
 **[Live Demo](https://madness-ev.streamlit.app)** &nbsp;
 
+The demo is hosted on Streamlit Community Cloud. If it opens on a wake-up screen, click the button and the dashboard loads in a minute or two. The screenshots below show the same pages.
+
+![EV Scanner: every game with model and market probabilities, edge, stake and result](docs/screenshots/ev-scanner.png)
+
+| P&L Tracker | Calibration |
+|---|---|
+| ![Cumulative P&L across all bets, with results by round](docs/screenshots/pnl-tracker.png) | ![Model predicted probability against actual win rate](docs/screenshots/calibration.png) |
+
 ---
 
 ## What It Does
