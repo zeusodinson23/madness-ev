@@ -20,11 +20,15 @@ FAILURE_SCREENSHOT = "keep-awake-failure.png"
 
 
 def app_loaded(page):
-    # The app itself runs in an iframe served from /~/+/; the sleep page has none.
+    # The app runs in an iframe whose address changes after a wake, so check every frame.
     for frame in page.frames:
-        if "/~/+/" in frame.url:
+        try:
             heading = frame.get_by_role("heading", name=READY_HEADING)
-            return heading.count() > 0 and heading.first.is_visible()
+            if heading.count() > 0 and heading.first.is_visible():
+                return True
+        except Exception:
+            # A frame can detach mid-check while the app reloads; try again next loop.
+            continue
     return False
 
 
