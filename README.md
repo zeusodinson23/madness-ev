@@ -2,7 +2,7 @@
 
 **A sports betting analytics dashboard for the 2026 NCAA Men's Basketball Tournament.**
 
-MadnessEV pulls team efficiency ratings, builds win probability models, and compares them against real bookmaker odds to find positive expected value betting opportunities. The full 2026 tournament (67 games) is backtested with three models and tracked through a Streamlit dashboard with live model switching, Kelly criterion sizing, and cumulative P&L visualisation.
+MadnessEV pulls team efficiency ratings, builds win probability models, and compares them against real bookmaker odds to find positive expected value betting opportunities. The 2026 tournament (67 games, 66 modelled) is backtested with three models and tracked through a Streamlit dashboard with live model switching, Kelly criterion sizing, and cumulative P&L visualisation.
 
 **[Live Demo](https://madness-ev.streamlit.app)** &nbsp;
 
@@ -26,7 +26,7 @@ The dashboard lets you switch between three models, adjust Kelly fraction and st
 
 ## Key Findings
 
-Running all three models on the corrected 67-game dataset with Quarter Kelly staking on a $1,000 bankroll:
+Running all three models on the 67-game dataset (66 modelled, Arkansas vs Hawaii skipped) with Quarter Kelly staking on a $1,000 bankroll. These are in-sample results: see Limitations.
 
 | Model | Bets | Win Rate | Net Profit | ROI on Wagered |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ V1 and V2 produce nearly identical probabilities on most games (average differen
 
 ## Data Sources
 
-- **Team efficiency:** College Basketball Data API (collegebasketballdata.com) — AdjO and AdjD for all 365 D-I teams, 2026 season
+- **Team efficiency:** College Basketball Data API (collegebasketballdata.com) — AdjO and AdjD for all 365 D-I teams, 2026 full season, pulled May 25, 2026 (after the tournament)
 - **Barthag:** Calculated from AdjO and AdjD using the community approximation formula (average deviation from published values: ~0.009)
 - **Odds:** The Odds API live snapshot (March 28), DraftKings opening lines via OutKick, FOX Sports and ESPN, VegasInsider for the Championship
 - **Tournament results:** Cross-verified against On3.com complete tournament tracker, NCAA.com, CBS Sports, and FOX Sports for all 67 games
@@ -147,6 +147,7 @@ Python 3.11, pandas, numpy, scipy, Streamlit, Plotly, CBBD API, The Odds API
 
 ## Limitations
 
+- Team ratings are full-season 2026 values pulled after the tournament, so they include tournament results. The backtest is in-sample and likely overstates the edge. A fair test needs ratings frozen on Selection Sunday.
 - 67 games is insufficient for statistically robust conclusions about model edge
 - First Round odds are opening lines from Selection Sunday, not closing lines
 - V2 uses league-average tempo (68 possessions) since CBBD does not provide adjusted tempo
